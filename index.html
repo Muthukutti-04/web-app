@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .menu-item {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        .menu-item a {
+            text-decoration: none;
+            color: #333;
+            display: block;
+        }
+        .menu-item h3 {
+            margin: 0 0 10px 0;
+            color: #007bff;
+        }
+        .menu-item p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+        .department-section {
+            margin-top: 40px;
+            text-align: left;
+        }
+        .department-title {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .course-card {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #007bff;
+        }
+        .course-card h4 {
+            margin: 0 0 10px 0;
+            color: #007bff;
+        }
+        .year-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .year-link {
+            background-color: #007bff;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .year-link:hover {
+            background-color: #0056b3;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Department of Computer Science</h1>
+            <p>Major project attendance</p>
+        </div>
+        
+        <!-- Main Menu -->
+        <div class="menu-grid">
+            <div class="menu-item">
+                <a href="/register">
+                    <h3>📝 Register</h3>
+                    <p>Register new student with face photos</p>
+                </a>
+            </div>
+            
+            <div class="menu-item">
+                <a href="/view">
+                    <h3>👥 View Students</h3>
+                    <p>View all registered students</p>
+                </a>
+            </div>
+            
+            <div class="menu-item">
+                <a href="/attendance">
+                    <h3>📸 Take Attendance</h3>
+                    <p>Mark entry/exit attendance</p>
+                </a>
+            </div>
+            
+            <div class="menu-item">
+                <a href="/records">
+                    <h3>📊 View Records</h3>
+                    <p>View all attendance records</p>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Department Sections -->
+        <div class="department-section">
+            <h2 class="department-title">📚 Computer Science Department</h2>
+            
+            <div class="course-grid">
+                <!-- MCA Course -->
+                <div class="course-card">
+                    <h4>MCA</h4>
+                    <p>Master of Computer Applications</p>
+                    <div class="year-links">
+                        <a href="{{ url_for('department_students', dept='Computer Science', course='MCA', year=1) }}" class="year-link">1st Year</a>
+                        <a href="{{ url_for('department_students', dept='Computer Science', course='MCA', year=2) }}" class="year-link">2nd Year</a>
+                    </div>
+                </div>
+                
+                <!-- MSC CS Course -->
+                <div class="course-card">
+                    <h4>M.Sc Computer Science</h4>
+                    <p>Master of Science in Computer Science</p>
+                    <div class="year-links">
+                        <a href="{{ url_for('department_students', dept='Computer Science', course='MSC CS', year=1) }}" class="year-link">1st Year</a>
+                        <a href="{{ url_for('department_students', dept='Computer Science', course='MSC CS', year=2) }}" class="year-link">2nd Year</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

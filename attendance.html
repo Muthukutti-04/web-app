@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Camera</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="text-align:center;">
+
+<h2>Smart Attendance System</h2>
+
+<div style="margin: 20px;">
+    <button onclick="startEntry()" style="margin-right: 10px; padding: 10px 20px; background-color: #28a745;">Start Entry</button>
+    <button onclick="startExit()" style="padding: 10px 20px; background-color: #007bff;">Start Exit</button>
+</div>
+
+<br><br>
+
+<img id="camera" width="600" style="border: 3px solid #333; border-radius: 5px;">
+<div id="status" style="margin-top: 10px; font-weight: bold; color: #666;"></div>
+
+<br><br>
+<a href="/">Back Home</a>
+
+<script>
+function startEntry() {
+    document.getElementById("camera").src = "/video/entry";
+    document.getElementById("status").innerHTML = "Mode: ENTRY - Camera started";
+    document.getElementById("status").style.color = "green";
+}
+
+function startExit() {
+    document.getElementById("camera").src = "/video/exit";
+    document.getElementById("status").innerHTML = "Mode: EXIT - Camera started";
+    document.getElementById("status").style.color = "blue";
+}
+
+// Handle image loading errors
+document.getElementById("camera").onerror = function() {
+    document.getElementById("status").innerHTML = "ERROR: Cannot access camera. Make sure no other app is using it.";
+    document.getElementById("status").style.color = "red";
+};
+
+document.getElementById("camera").onload = function() {
+    // Camera is working
+};
+</script>
+
+</body>
+</html>
